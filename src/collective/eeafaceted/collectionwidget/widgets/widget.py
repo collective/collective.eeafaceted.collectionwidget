@@ -116,7 +116,13 @@ class CollectionWidget(RadioWidget):
                 getCurrentCollection,
             )
 
-            collection = getCurrentCollection(self.context)
+            from imio.helpers.content import uuidToObject
+
+            collection = getCurrentCollection(self.context) or uuidToObject(
+                collection_uid, unrestricted=True
+            )
+            if collection is None:
+                return {}
             query = queryparser.parseFormquery(collection, collection.query)
             # use sort_on defined on the collection if it is
             # not already in the request.form
