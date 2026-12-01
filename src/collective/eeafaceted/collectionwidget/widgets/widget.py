@@ -115,7 +115,6 @@ class CollectionWidget(RadioWidget):
             from collective.eeafaceted.collectionwidget.utils import (
                 getCurrentCollection,
             )
-
             from imio.helpers.content import uuidToObject
 
             collection = getCurrentCollection(self.context) or uuidToObject(
