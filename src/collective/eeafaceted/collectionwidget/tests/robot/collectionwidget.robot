@@ -1,12 +1,11 @@
 *** Settings ***
-Documentation  collective.eeafaceted.collectionwidget keywords, built on the ui_plone${PLONE_MAJOR}.robot keywords.
-...            Robot Framework 3.1 syntax (FOR ... END; shared with the Plone 4.3 environment, RF 3.2.2).
+Documentation  collective.eeafaceted.collectionwidget keywords, built on the ui_plone6.robot keywords.
 ...            A folder gets the widgets of testing/default_collection.xml when its faceted navigation is
 ...            enabled: c0 sorting, c1 collection-link "Base collections" (no default), advanced c2 review
 ...            state, c3 creator, c4 creation date. Fixture: folder2 is faceted, with the collections
 ...            "Review state" (published items, default of c1) and "Creator".
 ...            Paths are relative to the site. Selectors: eea.facetednavigation and this package.
-Resource  ui_plone${PLONE_MAJOR}.robot
+Resource  ui_plone6.robot
 
 
 *** Variables ***

@@ -1,7 +1,7 @@
 *** Settings ***
 Documentation  A faceted folder with a faceted sub-folder: the widget of the parent lists the collections of
 ...            the sub-folder, they open the sub-folder (FacetedDashboardView and the vocabulary redirect_to).
-...            Version-independent: Plone selectors are in ui_plone*.robot.
+...            Plone selectors are in ui_plone6.robot.
 Resource  collectionwidget.robot
 Test Setup  Open a manager browser with a faceted sub-folder
 Test Teardown  Close all browsers

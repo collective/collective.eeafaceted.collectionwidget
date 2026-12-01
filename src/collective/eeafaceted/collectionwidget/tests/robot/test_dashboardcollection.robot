@@ -1,6 +1,6 @@
 *** Settings ***
 Documentation  The DashboardCollection content type, added through the Plone UI.
-...            Version-independent: Plone selectors are in ui_plone*.robot.
+...            Plone selectors are in ui_plone6.robot.
 Resource  collectionwidget.robot
 Test Setup  Open a manager browser
 Test Teardown  Close all browsers
@@ -20,7 +20,6 @@ Add a DashboardCollection to a faceted folder
 A DashboardCollection added without sort order lists its results in the widget
     [Documentation]  Known issue on Plone 4 (MIGRATION.md): the collection has no sort_on attribute,
     ...              the faceted query fails (AttributeError) and the results stay locked.
-    [Tags]  plone4-bug
     Create a faceted folder
     Create a page  faceted  Alpha page
     Add a collection of the pages  faceted  Pages

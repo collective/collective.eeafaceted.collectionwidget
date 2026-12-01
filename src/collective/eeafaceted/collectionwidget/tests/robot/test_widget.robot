@@ -1,6 +1,6 @@
 *** Settings ***
 Documentation  The collection-link widget "Base collections" (c1) of a faceted folder.
-...            Version-independent: Plone selectors are in ui_plone*.robot.
+...            Plone selectors are in ui_plone6.robot.
 Resource  collectionwidget.robot
 Test Setup  Open a manager browser
 Test Teardown  Close all browsers
