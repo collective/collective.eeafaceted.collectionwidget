@@ -26,6 +26,8 @@ Changelog
   [chris-adam]
 - Switched to PEP 420 native namespace packages.
   [chris-adam]
+- Dropped support for Python 3.10.
+  [chris-adam]
 
 
 1.18 (2026-03-03)
