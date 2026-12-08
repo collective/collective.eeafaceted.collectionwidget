@@ -94,7 +94,9 @@ class FacetedDashboardView(FacetedContainerView):
             if collectionUID or not criterion.default:
                 return self.index()
             if (
-                not self.request["HTTP_REFERER"].endswith("configure_faceted.html")
+                not self.request.get("HTTP_REFERER", "").endswith(
+                    "configure_faceted.html"
+                )
                 and not self.request["URL"].endswith("folder_contents")
                 and not self.request.get("no_redirect", "0") == "1"
             ):

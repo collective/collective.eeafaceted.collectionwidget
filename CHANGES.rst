@@ -5,6 +5,8 @@ Changelog
 2.0.0 (unreleased)
 ------------------
 
+- Fixed `FacetedDashboardView` failing (`KeyError`) on a request without `HTTP_REFERER`.
+  [laulaz]
 - Fixed `CollectionWidget.count`: every collection got the count of the collection selected in the request.
   [laulaz]
 - A DashboardCollection with an empty query (or no valid index) has no results with a `custom_query`
