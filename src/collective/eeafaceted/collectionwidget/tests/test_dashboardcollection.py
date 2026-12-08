@@ -1,9 +1,12 @@
 """Setup/installation tests for this package."""
 
+from collective.eeafaceted.collectionwidget.browser.views import QueryBuilder
 from collective.eeafaceted.collectionwidget.testing.testcase import IntegrationTestCase
 from DateTime import DateTime
 from plone import api
+from plone.app.contenttypes.behaviors.collection import ICollection
 from plone.base.interfaces import INavigationRoot
+from zope.component import getMultiAdapter
 from zope.interface import alsoProvides
 
 
@@ -89,4 +92,58 @@ class TestDashboardCollection(IntegrationTestCase):
                 for b in dc.results(brains=True, custom_query={"getId": "folder"})
             ],
             ["folder"],
+        )
+
+    def test_results_of_a_collection(self):
+        """A Collection stays limited to its navigation root: the querybuilderresults
+        view without "path" is registered for the DashboardCollection only."""
+        folder = self.portal.folder
+        alsoProvides(folder, INavigationRoot)
+        query = [
+            {
+                "i": "portal_type",
+                "o": "plone.app.querystring.operation.selection.is",
+                "v": ["Folder"],
+            }
+        ]
+        collection = api.content.create(
+            id="collection",
+            type="Collection",
+            title="Collection",
+            container=folder,
+            query=query,
+            sort_on="id",
+        )
+        dc = api.content.create(
+            id="dc2",
+            type="DashboardCollection",
+            title="Dashboard collection 2",
+            container=folder,
+            query=query,
+            sort_on="id",
+            sort_reversed=False,
+        )
+        request = self.layer["request"]
+        self.assertNotIsInstance(
+            getMultiAdapter((collection, request), name="querybuilderresults"),
+            QueryBuilder,
+        )
+        self.assertIsInstance(
+            getMultiAdapter((dc, request), name="querybuilderresults"), QueryBuilder
+        )
+        self.assertNotIsInstance(
+            getMultiAdapter((folder, request), name="querybuilderresults"),
+            QueryBuilder,
+        )
+        # folder2 is outside the navigation root
+        self.assertEqual(
+            [
+                b.getId
+                for b in ICollection(collection).results(batch=False, brains=True)
+            ],
+            ["folder"],
+        )
+        self.assertEqual(
+            [b.getId for b in dc.results(batch=False, brains=True)],
+            ["folder", "folder2"],
         )

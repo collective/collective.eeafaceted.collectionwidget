@@ -38,10 +38,11 @@
         />
   </configure>
 
-  <!-- override the querybuilderresults to avoid forced "path" index -->
+  <!-- override the querybuilderresults to avoid forced "path" index,
+       for the DashboardCollection only: a Collection stays limited to its navigation root -->
   <browser:page
       name="querybuilderresults"
-      for="*"
+      for="collective.eeafaceted.collectionwidget.interfaces.IDashboardCollection"
       class=".views.QueryBuilder"
       permission="zope2.View"
       layer="collective.eeafaceted.collectionwidget.interfaces.ICollectiveEeafacetedCollectionwidgetLayer"

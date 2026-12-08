@@ -111,8 +111,10 @@ class TestRenderTermView(BaseWidgetCase):
 
 class TestQueryBuilder(BaseWidgetCase):
     def _querybuilder(self):
-        """The querybuilderresults view of our browser layer, it caches its results."""
-        return getMultiAdapter((self.folder, self.request), name="querybuilderresults")
+        """The querybuilderresults view of a DashboardCollection, it caches its results."""
+        return getMultiAdapter(
+            (self.collection1, self.request), name="querybuilderresults"
+        )
 
     def test__makequery(self):
         """No "path" added to the query: no navigation root (the query modifier of

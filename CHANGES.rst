@@ -5,6 +5,9 @@ Changelog
 2.0.0 (unreleased)
 ------------------
 
+- The `querybuilderresults` view without the "path" index is registered for the DashboardCollection
+  only: with Plone 6, the other Collections were no longer limited to their navigation root.
+  [laulaz]
 - Complete uninstall profile (also removes the DashboardCollection type and the `enabled` index).
   [laulaz]
 - Migrated to Plone 6.2 / Python 3, based on the work started by @fngaha and
