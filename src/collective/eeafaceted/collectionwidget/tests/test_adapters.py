@@ -57,7 +57,7 @@ class TestKeptCriteria(BaseWidgetCase):
         self.assertEqual(
             adapter.compute(self.collection1.UID()), {"c2": [], "c3": [], "c4": []}
         )
-        # a single text value is wrapped in a list (unicode on Python 2)
+        # a single text value is wrapped in a list
         self.collection1.query = [
             {
                 "i": "Creator",

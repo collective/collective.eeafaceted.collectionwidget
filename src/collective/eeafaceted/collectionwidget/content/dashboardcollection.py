@@ -32,7 +32,8 @@ class DashboardCollection(Collection):
         brains=False,
         custom_query=None,
     ):
-        """Overridden to not add the "path" in the qurey arbitrary,
+        """The results of the plone.collection behavior, on the content itself.
+        The querybuilderresults view of this package does not add the "path" index,
         we do not need it and this index is very slow."""
         if custom_query is None:
             custom_query = {}
@@ -45,39 +46,8 @@ class DashboardCollection(Collection):
         if not limit:
             limit = getattr(self, "limit", 1000)
 
-        query = self.query
-
-        # Handle INavigationRoot awareness as follows:
-        # - If query is None or empty then do nothing.
-        # - If query already contains a criteria for the index "path", then do
-        #   nothing, since plone.app.querybuilder takes care of this
-        #   already. (See the code of _path and _relativePath inside
-        #   p.a.querystring.queryparser to understand).
-        # - If query does not contain any criteria using the index "path", then
-        #   add a criteria to match everything under the path "/" (which will
-        #   be converted to the actual navigation root path by
-        #   p.a.querystring).
-
-        # collective.eeafaceted.collectionwidget
-        # Begin changes: comment this part adding the path
-        # if query:
-        #     has_path_criteria = any(
-        #         (criteria['i'] == 'path')
-        #         for criteria in query
-        #     )
-        #     if not has_path_criteria:
-        #         # Make a copy of the query to avoid modifying it
-        #         query = list(self.query)
-        #         query.append({
-        #             'i': 'path',
-        #             'o': 'plone.app.querystring.operation.string.path',
-        #             'v': '/',
-        #         })
-        # collective.eeafaceted.collectionwidget
-        # End changes: comment this part adding the path
-
         return querybuilder(
-            query=query,
+            query=self.query,
             batch=batch,
             b_start=b_start,
             b_size=b_size,

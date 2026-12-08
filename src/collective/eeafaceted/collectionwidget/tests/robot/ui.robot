@@ -1,6 +1,5 @@
 *** Settings ***
-Documentation  Plone 6 Classic UI keywords.
-...            Selectors checked on Plone 6.1 (collective.contact.contactlist).
+Documentation  Plone 6.2 Classic UI keywords.
 Resource  plone/app/robotframework/selenium.robot
 Resource  plone/app/robotframework/keywords.robot
 Library  Remote  ${PLONE_URL}/RobotRemote

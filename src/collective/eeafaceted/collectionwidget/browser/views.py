@@ -125,7 +125,7 @@ class QueryBuilder(OriginalQueryBuilder):
         brains=False,
         custom_query=None,
     ):
-        """Copy of plone.app.querystring 3.0.0's, without the "path" index it adds."""
+        """Copy of plone.app.querystring 3.1.1's (Plone 6.2), without the "path" index it adds."""
         query_modifiers = getUtilitiesFor(IQueryModifier)
         for name, modifier in sorted(query_modifiers, key=itemgetter(0)):
             # Begin changes, skip the modifier adding the navigation root "path"

@@ -10,7 +10,7 @@ Changelog
   [fngaha, laulaz, chris-adam]
 - Fix py3 errors.
   [fngaha]
-- Migrated to Plone 6.2 (Python 3.13); Plone 4 support dropped.
+- Migrated to Plone 6.2 (Python 3.13); dropped support for Plone < 6.2.
   [chris-adam]
 - Widget JS/CSS registered as `faceted.collectionwidget.view`/`.edit` bundles (eea.facetednavigation 16).
   [chris-adam]
@@ -22,6 +22,10 @@ Changelog
   the Bootstrap `collection-fill` icon, next to the `collection` icon of the Collection type; the PNG icon is removed.
   [chris-adam]
 - Removed the upgrade steps to profile versions 2 and 3.
+  [chris-adam]
+- Removed the Plone 4 leftovers: the "path" criterion commented out in `DashboardCollection.results`
+  (no longer added by `plone.app.contenttypes`), the robot workaround for the missing `sort_on`,
+  `ui_plone6.robot` renamed `ui.robot`; README updated (compatibility, installation).
   [chris-adam]
 - Added plone.meta configuration (tox, pre-commit, GitHub Actions).
   [chris-adam]

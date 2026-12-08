@@ -1,11 +1,11 @@
 *** Settings ***
-Documentation  collective.eeafaceted.collectionwidget keywords, built on the ui_plone6.robot keywords.
+Documentation  collective.eeafaceted.collectionwidget keywords, built on the ui.robot keywords.
 ...            A folder gets the widgets of testing/default_collection.xml when its faceted navigation is
 ...            enabled: c0 sorting, c1 collection-link "Base collections" (no default), advanced c2 review
 ...            state, c3 creator, c4 creation date. Fixture: folder2 is faceted, with the collections
 ...            "Review state" (published items, default of c1) and "Creator".
 ...            Paths are relative to the site. Selectors: eea.facetednavigation and this package.
-Resource  ui_plone6.robot
+Resource  ui.robot
 
 
 *** Variables ***
@@ -38,11 +38,9 @@ Enable the faceted navigation
 
 Create a collection
     [Documentation]  DashboardCollection of the pages, showing its number of items in the widget.
-    ...              sort_on: Plone 4 dexterity doesn't fall back to the behavior defaults (AttributeError
-    ...              in the widget query). The list type evaluates the value (Bool, list of dicts).
+    ...              The list type evaluates the value (Bool, list of dicts).
     [Arguments]  ${path}  ${title}
     ${uid}=  Create content  type=DashboardCollection  container=/${PLONE_SITE_ID}/${path}  title=${title}
-    ...  sort_on=
     Set field value  ${uid}  sort_reversed  False  list
     Set field value  ${uid}  showNumberOfItems  True  list
     Set field value  ${uid}  query
@@ -76,7 +74,7 @@ Select the collection
 Set the default collection
     [Documentation]  In the faceted configuration, a click on a collection makes it the default of the widget.
     ...              A click on the term outside its link: eea.facetednavigation disables the links of the
-    ...              widgets there (a click on the label does nothing, Plone 4 too), and the term may be
+    ...              widgets there (a click on the label does nothing), and the term may be
     ...              covered by its link, depending on the layout.
     [Arguments]  ${path}  ${title}
     Open the faceted configuration  ${path}
