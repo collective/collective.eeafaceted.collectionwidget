@@ -18,7 +18,8 @@ Changelog
   [chris-adam]
 - The page heading follows the selected collection again with Plone 6.2's plain `h1`.
   [chris-adam]
-- DashboardCollection icon registered for the Plone 6 icon resolver (`contenttype/dashboardcollection`).
+- DashboardCollection icon registered for the Plone 6 icon resolver (`contenttype/dashboardcollection`):
+  the Bootstrap `collection-fill` icon, next to the `collection` icon of the Collection type; the PNG icon is removed.
   [chris-adam]
 - Removed the upgrade steps to profile versions 2 and 3.
   [chris-adam]

@@ -6,7 +6,7 @@
     <field type="plone.registry.field.TextLine">
       <title>DashboardCollection</title>
     </field>
-    <value>++resource++collective.eeafaceted.collectionwidget/dashboardcollection.png</value>
+    <value>++plone++bootstrap-icons/collection-fill.svg</value>
   </record>
 
   <!-- DashboardCollection forms -->

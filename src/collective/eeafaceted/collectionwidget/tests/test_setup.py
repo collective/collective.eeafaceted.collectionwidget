@@ -98,8 +98,16 @@ class TestInstall(IntegrationTestCase):
             self.portal.restrictedTraverse("@@iconresolver").url(
                 "contenttype/dashboardcollection"
             ),
-            "http://nohost/plone/++resource++collective.eeafaceted.collectionwidget/"
-            "dashboardcollection.png",
+            "http://nohost/plone/++plone++bootstrap-icons/collection-fill.svg",
+        )
+        # folder_contents shows the icon thru @@iconresolver/<name>, which calls the file
+        resolver = self.portal.restrictedTraverse("@@iconresolver")
+        for name in ("contenttype", "dashboardcollection"):
+            resolver = resolver.publishTraverse(self.portal.REQUEST, name)
+        icon = resolver()
+        icon.close()
+        self.assertEqual(
+            self.portal.REQUEST.response.getHeader("Content-Type"), "image/svg+xml"
         )
         self.assertTrue(fti.global_allow)
         self.assertEqual(
