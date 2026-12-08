@@ -107,6 +107,15 @@ class TestRenderTermView(BaseWidgetCase):
         view.compute_count_on_init = False
         self.assertEqual(view.number_of_items(init=True), "...")
         self.assertEqual(view.number_of_items(), 4)
+        # no valid index: 0, not the number of items of the whole site
+        self.collection1.query = [
+            {
+                "i": "unknown_index",
+                "o": "plone.app.querystring.operation.selection.is",
+                "v": ["x"],
+            }
+        ]
+        self.assertEqual(view.number_of_items(), 0)
 
 
 class TestQueryBuilder(BaseWidgetCase):
@@ -171,3 +180,14 @@ class TestQueryBuilder(BaseWidgetCase):
         ]
         self.assertEqual(self._querybuilder()(query=unknown, brains=True), [])
         self.assertEqual(len(self._querybuilder()(query=unknown)), 0)
+        # even with a custom_query: it does not match the whole catalog
+        self.assertEqual(
+            self._querybuilder()(
+                query=unknown, brains=True, custom_query={"sort_on": None}
+            ),
+            [],
+        )
+        self.assertEqual(
+            self._querybuilder()(query=[], brains=True, custom_query={"sort_on": None}),
+            [],
+        )

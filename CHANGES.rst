@@ -5,6 +5,9 @@ Changelog
 2.0.0 (unreleased)
 ------------------
 
+- A DashboardCollection with an empty query (or no valid index) has no results with a `custom_query`
+  either: its number of items was the number of items of the whole site.
+  [laulaz]
 - The `querybuilderresults` view without the "path" index is registered for the DashboardCollection
   only: with Plone 6, the other Collections were no longer limited to their navigation root.
   [laulaz]

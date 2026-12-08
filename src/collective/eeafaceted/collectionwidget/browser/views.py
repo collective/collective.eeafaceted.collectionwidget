@@ -125,7 +125,8 @@ class QueryBuilder(OriginalQueryBuilder):
         brains=False,
         custom_query=None,
     ):
-        """Copy of plone.app.querystring 3.1.1's (Plone 6.2), without the "path" index it adds."""
+        """Copy of plone.app.querystring 3.1.1's (Plone 6.2), without the "path" index
+        it adds, and without results for an empty query, even with a custom_query."""
         query_modifiers = getUtilitiesFor(IQueryModifier)
         for name, modifier in sorted(query_modifiers, key=itemgetter(0)):
             # Begin changes, skip the modifier adding the navigation root "path"
@@ -183,7 +184,10 @@ class QueryBuilder(OriginalQueryBuilder):
                     parsedquery[key].update(custom_query[key])
                     continue
                 parsedquery[key] = custom_query[key]
-            empty_query = False
+            # Begin changes, a custom_query does not make an empty query match
+            # the whole catalog: number_of_items always gives one
+            # empty_query = False
+            # End changes
 
         # filter bad term and operator in query
         parsedquery = self.filter_query(parsedquery)
