@@ -117,9 +117,11 @@ class CollectionWidget(RadioWidget):
             )
             from imio.helpers.content import uuidToObject
 
-            collection = getCurrentCollection(self.context) or uuidToObject(
-                collection_uid, unrestricted=True
-            )
+            # the collection selected in the request (cached) when it is the asked one,
+            # count() asks every collection of the widget
+            collection = getCurrentCollection(self.context)
+            if collection is None or collection.UID() != collection_uid:
+                collection = uuidToObject(collection_uid, unrestricted=True)
             if collection is None:
                 return {}
             query = queryparser.parseFormquery(collection, collection.query)

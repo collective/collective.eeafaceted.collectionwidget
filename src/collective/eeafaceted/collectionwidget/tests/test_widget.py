@@ -334,6 +334,36 @@ class TestWidget(BaseWidgetCase):
         count_dico = widget.count(brains, sequence=sequence)
         self.assertEqual(count_dico, {"": 1, self.collection1.UID(): 9})
 
+    def test_count_of_each_collection(self):
+        """Each collection gets its own count, not the count of the collection
+        selected in the request."""
+        self.collection1.query = [
+            {
+                "i": "portal_type",
+                "o": "plone.app.querystring.operation.selection.is",
+                "v": ["Folder"],
+            }
+        ]
+        self.collection2.query = [
+            {
+                "i": "portal_type",
+                "o": "plone.app.querystring.operation.selection.is",
+                "v": ["Folder", "DashboardCollection"],
+            }
+        ]
+        catalog = getToolByName(self.portal, "portal_catalog")
+        folders = len(catalog(portal_type="Folder"))
+        collections = len(catalog(portal_type=["Folder", "DashboardCollection"]))
+        self.assertNotEqual(folders, collections)
+        data = Criterion(vocabulary=COLLECTION_VOCABULARY)
+        widget = CollectionWidget(self.folder, self.request, data=data)
+        # collection1 is selected in the faceted
+        self.request.form["c1[]"] = self.collection1.UID()
+        self.assertEqual(
+            widget.count([]),
+            {self.collection1.UID(): folders, self.collection2.UID(): collections},
+        )
+
     def test_query(self):
         self.collection1.query = [
             {
