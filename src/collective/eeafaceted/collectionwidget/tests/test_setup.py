@@ -58,6 +58,8 @@ class TestInstall(IntegrationTestCase):
         self.assertNotIn(
             "plone.icon.contenttype/dashboardcollection", getUtility(IRegistry)
         )
+        self.assertNotIn("DashboardCollection", self.portal.portal_types.objectIds())
+        self.assertNotIn("enabled", self.portal.portal_catalog.indexes())
 
     # browserlayer.xml
     def test_browserlayer(self):

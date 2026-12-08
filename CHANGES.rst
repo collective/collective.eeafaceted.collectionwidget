@@ -5,6 +5,8 @@ Changelog
 2.0.0 (unreleased)
 ------------------
 
+- Complete uninstall profile (also removes the DashboardCollection type and the `enabled` index).
+  [laulaz]
 - Migrated to Plone 6.2 / Python 3, based on the work started by @fngaha and
   @laulaz on `python3`.
   [fngaha, laulaz, chris-adam]
