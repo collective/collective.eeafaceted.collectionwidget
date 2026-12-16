@@ -60,6 +60,22 @@ class TestInstall(IntegrationTestCase):
         )
         self.assertNotIn("DashboardCollection", self.portal.portal_types.objectIds())
         self.assertNotIn("enabled", self.portal.portal_catalog.indexes())
+        # rolemap.xml: no more Site Administrator, Manager is the default of a permission
+        self.assertEqual(
+            [
+                r["name"]
+                for r in self.portal.rolesOfPermission(
+                    "collective.eeafaceted.collectionwidget: Add DashboardCollection"
+                )
+                if r["selected"]
+            ],
+            ["Manager"],
+        )
+        # workflows.xml: the type no longer has a workflow chain of its own
+        self.assertNotIn(
+            "DashboardCollection",
+            dict(self.portal.portal_workflow.listChainOverrides()),
+        )
 
     # browserlayer.xml
     def test_browserlayer(self):

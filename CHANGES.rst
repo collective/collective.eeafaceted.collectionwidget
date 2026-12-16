@@ -48,6 +48,9 @@ Changelog
 - Overrides checked against the Plone 6.2 originals: the test fixture adding the default widgets follows
   `add_default_widgets` of `eea.facetednavigation` 17 (no more LinguaPlone check).
   [chris-adam]
+- The uninstall profile also resets the roles of the `Add DashboardCollection` permission and removes the
+  workflow chain of the DashboardCollection type.
+  [chris-adam]
 
 
 1.18 (2026-03-03)
