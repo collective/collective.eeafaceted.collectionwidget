@@ -22,13 +22,6 @@ def add_default_collection_widgets(context):
     if not criteria:
         return
 
-    # Configure widgets only for canonical (LinguaPlone only)
-    getCanonical = getattr(context, "getCanonical", None)
-    if getCanonical:
-        canonical = getCanonical()
-        if context != canonical:
-            return
-
     if list(criteria.keys()):
         criteria.criteria = []
 

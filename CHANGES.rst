@@ -45,6 +45,9 @@ Changelog
   [chris-adam]
 - Dropped support for Python 3.10.
   [chris-adam]
+- Overrides checked against the Plone 6.2 originals: the test fixture adding the default widgets follows
+  `add_default_widgets` of `eea.facetednavigation` 17 (no more LinguaPlone check).
+  [chris-adam]
 
 
 1.18 (2026-03-03)
