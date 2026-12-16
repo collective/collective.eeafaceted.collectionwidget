@@ -23,7 +23,7 @@ import collective.eeafaceted.collectionwidget
 class CollectiveEeafacetedCollectionwidgetLayer(PloneSandboxLayer):
 
     defaultBases = (PLONE_FIXTURE,)
-    products = ("collective.eeafaceted.collectionwidget", "Products.DateRecurringIndex")
+    products = ("Products.DateRecurringIndex",)
 
     def setUpZope(self, app, configurationContext):
         """Set up Zope."""

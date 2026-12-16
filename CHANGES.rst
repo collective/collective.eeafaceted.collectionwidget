@@ -51,6 +51,8 @@ Changelog
 - The uninstall profile also resets the roles of the `Add DashboardCollection` permission and removes the
   workflow chain of the DashboardCollection type.
   [chris-adam]
+- Removed the Zope 2 product registration (`five:registerPackage`, `initialize`), no longer used.
+  [chris-adam]
 
 
 1.18 (2026-03-03)
